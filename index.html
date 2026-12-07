@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YoMessages — Material 3 SMS & Voice Notes for Android</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-variant: #e8f0fe;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --text: #1f1f1f;
+      --text-dim: #5f6368;
+      --border: #dadce0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121316;
+        --surface: #1e2025;
+        --surface-variant: #252d3d;
+        --primary: #8ab4f8;
+        --primary-hover: #aecbfa;
+        --text: #e3e3e3;
+        --text-dim: #9aa0a6;
+        --border: #3c4043;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-variant);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #121316;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .release-meta {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 28px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge" id="versionBadge">Open-Source Android SMS/MMS</div>
+      <h1>YoMessages</h1>
+      <p class="subtitle">
+        Lightweight Material 3 messaging client built for reliable carrier voice notes, MMS playback, and full D-Pad navigation.
+      </p>
+      <div class="btn-group">
+        <a id="downloadBtn" class="btn-primary" href="https://github.com" target="_blank" rel="noopener">
+          Download Latest APK
+        </a>
+        <a id="repoBtn" class="btn-secondary" href="https://github.com" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+      <div class="release-meta" id="releaseMeta">Checking for latest release...</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Reliable Carrier Voice Notes</h3>
+        <p>Direct MMS/MIME audio downloading and in-bubble waveform playback built to work where stock apps fail.</p>
+      </div>
+      <div class="card">
+        <h3>Full D-Pad & Keypad Support</h3>
+        <p>Designed and tested on compact keypad phones like the Qin F21 Pro alongside standard touchscreens.</p>
+      </div>
+      <div class="card">
+        <h3>Clean Material 3 Design</h3>
+        <p>Rounded chat bubbles, swipe-to-archive threads, automatic dark mode, and zero RCS account bloat.</p>
+      </div>
+      <div class="card">
+        <h3>Local Backup & Export</h3>
+        <p>Import, export, and back up your SMS and voice messages directly on your device without cloud lock-in.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built by <strong>YŌDII</strong> • Discuss on <a href="https://jtechforums.org" target="_blank" rel="noopener">JTech Forums</a>
+    </footer>
+  </div>
+
+  <script>
+    const GITHUB_USER = "yodiidev";
+    const GITHUB_REPO = "YoMessages2";
+
+    fetch(`https://github.com{GITHUB_USER}/${GITHUB_REPO}/releases/latest`)
+      .then((res) => res.ok ? res.json() : Promise.reject())
+      .then((data) => {
+        const apk = data.assets && data.assets.find((a) => a.name.endsWith(".apk"));
+        if (apk) {
+          document.getElementById("downloadBtn").href = apk.browser_download_url;
+          document.getElementById("downloadBtn").textContent = `Download ${apk.name}`;
+          document.getElementById("releaseMeta").textContent =
+            `Version ${data.tag_name} • ${apk.download_count.toLocaleString()} downloads`;
+        } else {
+          document.getElementById("downloadBtn").href = data.html_url;
+          document.getElementById("releaseMeta").textContent = `Latest release: ${data.tag_name}`;
+        }
+        document.getElementById("versionBadge").textContent = `Latest: ${data.tag_name}`;
+      })
+      .catch(() => {
+        document.getElementById("releaseMeta").textContent = "Hosted on GitHub Releases";
+      });
+  </script>
+</body>
+  </html>
+  
