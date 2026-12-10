@@ -1,547 +1,213 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YoMessages — Material 3 SMS/MMS, Direct Voice Notes &amp; Full D-Pad</title>
-  <style>
-    :root {
-      --bg: #f8fafd;
-      --surface: #ffffff;
-      --surface-variant: #edf2fa;
-      --primary: #0b57d0;
-      --primary-hover: #0842a0;
-      --primary-container: #d3e3fd;
-      --on-primary-container: #041e49;
-      --text: #1f1f1f;
-      --text-muted: #444746;
-      --border: #dde3ea;
-      --badge-green-bg: #e6f4ea;
-      --badge-green-text: #137333;
-      --badge-blue-bg: #e8f0fe;
-      --badge-blue-text: #1967d2;
-    }
+:root { --bg: #f8fafd; --surface: #ffffff; --surface-variant: #edf2fa; --primary: #0b57d0; --primary-hover: #0842a0; --primary-container: #d3e3fd; --on-primary-container: #041e49; --text: #1f1f1f; --text-muted: #444746; --border: #dde3ea; --badge-green-bg: #e6f4ea; --badge-green-text: #137333; --badge-blue-bg: #e8f0fe; --badge-blue-text: #1967d2; --bubble-in: #edf2fa; --bubble-out: #0b57d0; --bubble-out-text: #ffffff; --shadow: 0 4px 16px rgba(0, 0, 0, 0.06); } @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --bg: #111318; --surface: #1a1c22; --surface-variant: #252830; --primary: #a8c7fa; --primary-hover: #c2d7fb; --primary-container: #0842a0; --on-primary-container: #d3e3fd; --text: #e3e3e3; --text-muted: #c4c7c5; --border: #333740; --badge-green-bg: #133b22; --badge-green-text: #81c995; --badge-blue-bg: #17335c; --badge-blue-text: #8ab4f8; --bubble-in: #252830; --bubble-out: #0842a0; --bubble-out-text: #d3e3fd; --shadow: 0 4px 16px rgba(0, 0, 0, 0.25); } } :root[data-theme="dark"] { --bg: #111318; --surface: #1a1c22; --surface-variant: #252830; --primary: #a8c7fa; --primary-hover: #c2d7fb; --primary-container: #0842a0; --on-primary-container: #d3e3fd; --text: #e3e3e3; --text-muted: #c4c7c5; --border: #333740; --badge-green-bg: #133b22; --badge-green-text: #81c995; --badge-blue-bg: #17335c; --badge-blue-text: #8ab4f8; --bubble-in: #252830; --bubble-out: #0842a0; --bubble-out-text: #d3e3fd; --shadow: 0 4px 16px rgba(0, 0, 0, 0.25); } :root[data-theme="amoled"] { --bg: #000000; --surface: #0a0a0c; --surface-variant: #16181d; --primary: #a8c7fa; --primary-hover: #c2d7fb; --primary-container: #0842a0; --on-primary-container: #d3e3fd; --text: #f1f3f4; --text-muted: #9aa0a6; --border: #22252a; --badge-green-bg: #0d2b18; --badge-green-text: #81c995; --badge-blue-bg: #102544; --badge-blue-text: #8ab4f8; --bubble-in: #16181d; --bubble-out: #0842a0; --bubble-out-text: #d3e3fd; --shadow: none; } * { box-sizing: border-box; margin: 0; padding: 0; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 16px 16px 52px; transition: background-color 0.2s ease, color 0.2s ease; } a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; } .container { max-width: 780px; margin: 0 auto; } /* Top Theme Switcher Bar */ .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; } .download-counter { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; } .download-counter span { color: var(--primary); font-weight: 700; } .theme-switcher { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; } .theme-btn { background: transparent; border: none; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .theme-btn.active { background: var(--primary-container); color: var(--on-primary-container); } header { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 34px 24px; text-align: center; margin-bottom: 22px; box-shadow: var(--shadow); } .app-icon { width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 14px; display: block; object-fit: cover; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); } .version-pill { display: inline-block; background: var(--primary-container); color: var(--on-primary-container); font-size: 0.85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; } h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; } .subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 610px; margin: 0 auto 24px; } .cta-group { display: flex; flex-direction: column; align-items: center; gap: 10px; } .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--primary); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 1.05rem; padding: 14px 30px; border-radius: 999px; transition: background-color 0.2s ease, transform 0.1s ease; } :root[data-theme="dark"] .btn-primary, :root[data-theme="amoled"] .btn-primary { color: #062e6f; } @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .btn-primary { color: #062e6f; } } .btn-primary:hover { background-color: var(--primary-hover); } .btn-primary:active { transform: scale(0.98); } .cta-note { font-size: 0.85rem; color: var(--text-muted); } .secondary-links { margin-top: 18px; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; } .secondary-links a { color: var(--primary); text-decoration: none; font-weight: 500; border-radius: 6px; } .secondary-links a:hover { text-decoration: underline; } /* Compatibility Strip */ .compat-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; } .compat-pill { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 0.84rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; } .section-title { font-size: 1.35rem; font-weight: 700; margin: 28px 0 14px; padding-left: 4px; } /* Interactive Demo Card */ .demo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 24px; box-shadow: var(--shadow); } .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.85rem; color: var(--text-muted); } .demo-header strong { color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px; font-size: 0.78rem; } .chat-preview { display: flex; flex-direction: column; gap: 12px; } .msg-row { display: flex; flex-direction: column; max-width: 85%; } .msg-row.incoming { align-self: flex-start; } .msg-row.outgoing { align-self: flex-end; align-items: flex-end; } .msg-bubble { padding: 11px 16px; border-radius: 20px; font-size: 0.94rem; position: relative; } .msg-row.incoming .msg-bubble { background: var(--bubble-in); color: var(--text); } .msg-row.outgoing .msg-bubble { background: var(--bubble-out); color: var(--bubble-out-text); } .voice-player { display: flex; align-items: center; gap: 10px; min-width: 230px; } .play-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--primary); color: #ffffff; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; } :root[data-theme="dark"] .play-btn, :root[data-theme="amoled"] .play-btn { color: #062e6f; } @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .play-btn { color: #062e6f; } } .waveform { display: flex; align-items: center; gap: 3px; height: 24px; flex: 1; } .wave-bar { width: 3px; background: var(--text-muted); border-radius: 2px; opacity: 0.45; transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease; } .wave-bar.played { background: var(--primary); opacity: 1; } .voice-time { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); min-width: 32px; } .speed-btn { background: var(--primary-container); color: var(--on-primary-container); border: none; border-radius: 999px; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; cursor: pointer; } .reaction-bar { display: flex; gap: 6px; margin-top: 6px; } .react-chip { background: var(--surface-variant); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 0.85rem; cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease; } .react-chip:hover { transform: scale(1.08); } .react-chip.selected { border-color: var(--primary); background: var(--primary-container); } /* Quick Install Steps */ .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 24px; } .setup-step { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; } .step-num { display: inline-block; background: var(--primary-container); color: var(--on-primary-container); font-size: 0.76rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; } .setup-step h4 { font-size: 0.98rem; margin-bottom: 4px; } .setup-step p { font-size: 0.88rem; color: var(--text-muted); } .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; } .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; } .feature-card h3 { font-size: 1.02rem; margin-bottom: 6px; } .feature-card p { font-size: 0.92rem; color: var(--text-muted); } .more-features-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px 24px; margin-bottom: 28px; } .more-features-box h3 { font-size: 1rem; margin-bottom: 10px; color: var(--primary); } .more-features-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; padding-left: 18px; } .more-features-list li { font-size: 0.92rem; color: var(--text-muted); } .release-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; margin-bottom: 18px; } .release-card.is-latest { border-color: var(--primary); } .release-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); } .release-title { font-size: 1.2rem; font-weight: 700; } .latest-tag { background: var(--badge-green-bg); color: var(--badge-green-text); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; } .prev-tag { background: var(--badge-blue-bg); color: var(--badge-blue-text); font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; } .log-group { margin-bottom: 16px; } .log-group:last-of-type { margin-bottom: 12px; } .log-label { display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary); margin-bottom: 8px; } ul { padding-left: 20px; } li { margin-bottom: 6px; font-size: 0.95rem; } .release-footer { background: var(--surface-variant); border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; color: var(--text-muted); margin-top: 14px; } footer { text-align: center; margin-top: 32px; font-size: 0.88rem; color: var(--text-muted); } footer a { color: var(--primary); text-decoration: none; } @media (max-width: 480px) { h1 { font-size: 1.8rem; } header { padding: 28px 18px; } .release-card { padding: 20px; } .msg-row { max-width: 95%; } } 
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111318;
-        --surface: #1a1c22;
-        --surface-variant: #252830;
-        --primary: #a8c7fa;
-        --primary-hover: #c2d7fb;
-        --primary-container: #0842a0;
-        --on-primary-container: #d3e3fd;
-        --text: #e3e3e3;
-        --text-muted: #c4c7c5;
-        --border: #333740;
-        --badge-green-bg: #133b22;
-        --badge-green-text: #81c995;
-        --badge-blue-bg: #17335c;
-        --badge-blue-text: #8ab4f8;
-      }
-    }
+📦 Total APK Downloads: Loading... 
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+Auto ☀️ Light 🌙 Dark 🖤 AMOLED 
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px 16px 48px;
-    }
+￼ 
 
-    a:focus-visible {
-      outline: 3px solid var(--primary);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
+Latest Release: Build 255 (v0.3)
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
+YoMessages
 
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 36px 24px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .app-icon {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      margin: 0 auto 14px;
-      display: block;
-      object-fit: cover;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-    }
-    
-    .version-pill {
-      display: inline-block;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
+A fast, lightweight Android SMS & MMS client styled after Google Messages (Material 3 UI) with full D-pad compatibility and direct voice note downloading—even on phones where voice notes normally fail to download. 
 
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
+⬇ Download Latest APK Direct APK download from GitHub Releases (Android 9+) 
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 610px;
-      margin: 0 auto 24px;
-    }
+All Releases GitHub Repository JTech Forums Page 
 
-    .cta-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+🤖 Android 9 – 15+ ⌨️ Full D-Pad & Keypad Support 📱 Touchscreen Ready 🚫 Zero Google Services Needed 
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background-color: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      padding: 14px 28px;
-      border-radius: 999px;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
+Interactive Preview
 
-    @media (prefers-color-scheme: dark) {
-      .btn-primary {
-        color: #062e6f;
-      }
-    }
+Try the In-Bubble Voice Note Player Tap Play, Speed, or React 
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
+▶ 
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+0:14 1x 
 
-    .cta-note {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+👍 1 ❤️ 😂 🔥 
 
-    .secondary-links {
-      margin-top: 18px;
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-    }
+Voice note downloaded straight through MMS on the first try! 🎙️ 
 
-    .secondary-links a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 500;
-    }
+Quick Install (3 Steps)
 
-    .secondary-links a:hover {
-      text-decoration: underline;
-    }
+Step 1 
 
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin: 28px 0 14px;
-      padding-left: 4px;
-    }
+Download the APK
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
+Tap Download Latest APK above to grab the newest build straight from GitHub.
 
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-    }
+Step 2 
 
-    .feature-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
+Install on Phone
 
-    .feature-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
+Open the downloaded .apk file and allow installing from your browser or file manager.
 
-    .more-features-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 24px;
-      margin-bottom: 28px;
-    }
+Step 3 
 
-    .more-features-box h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: var(--primary);
-    }
+Set as Default SMS
 
-    .more-features-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 8px 20px;
-      padding-left: 18px;
-    }
+Open YoMessages and tap Set as Default so incoming texts and voice notes load automatically.
 
-    .more-features-list li {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
+Why YoMessages?
 
-    .release-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 18px;
-    }
+🎙️ Voice Notes With Direct Download
 
-    .release-card.is-latest {
-      border-color: var(--primary);
-    }
+Even on phones where carrier voice notes normally fail to download, YoMessages pulls them in reliably via direct MMS download—complete with an in-bubble waveform player, seek scrubbing, and adjustable playback speed.
 
-    .release-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+🎨 Google Messages Material 3 UI
 
-    .release-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
+Clean Material 3 interface featuring Light, Dark, and pure AMOLED themes, animated emojis, real Google & Apple message reactions, and customizable chat bubbles.
 
-    .latest-tag {
-      background: var(--badge-green-bg);
-      color: var(--badge-green-text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+⌨️ Full D-Pad Compatibility
 
-    .prev-tag {
-      background: var(--badge-blue-bg);
-      color: var(--badge-blue-text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+Built for both physical keypad and touchscreen devices—open threads straight into the write bar, navigate cleanly with clear focus outlines, and jump directly to Send.
 
-    .log-group {
-      margin-bottom: 16px;
-    }
+More Built-In Features
 
-    .log-group:last-of-type {
-      margin-bottom: 12px;
-    }
+Top Filter Chips: Filter your inbox by All, Unread, Groups, Contacts, or Unknown right from the main screen.
 
-    .log-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
+Pin & Drafts: Pin conversations to the top, and keep unsent text and pictures for each conversation.
 
-    ul {
-      padding-left: 20px;
-    }
+Smart Suggestions: Quick replies that fit the message, such as Yes / No / Maybe for questions, plus your own answers learned over time.
 
-    li {
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
+Real Reactions & Read Receipts: Send and receive real Google/Apple reactions alongside delivery status and optional read receipts.
 
-    .release-footer {
-      background: var(--surface-variant);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 14px;
-    }
+In-App GIF Maker & Pic Editor: Make GIFs inside the app, edit photos before sending, and view or delete media in full screen.
 
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
+Scheduling & Backups: Schedule messages, use the hidden archive and swipe actions, and back up or import your messages locally.
 
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
+Built-In App Updater: Check for and download new YoMessages releases from inside the app, and read each version's change log.
 
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 1.8rem;
-      }
+Changelog & Updates
 
-      header {
-        padding: 28px 18px;
-      }
+Build 255 (v0.3) Latest Update 
 
-      .release-card {
-        padding: 20px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>     
-      <img src="icon.png" alt="YoMessages App Icon" class="app-icon" />
-      
-      <div class="version-pill">Latest Release: Build 255 (v0.3)</div>
-      <h1>YoMessages</h1>
-      <p class="subtitle">
-        A fast, lightweight Android SMS &amp; MMS client styled after Google Messages (Material 3 UI) with full D-pad compatibility and direct voice note downloading—even on phones where voice notes normally fail to download.
-      </p>
+Fixed 
 
-      <div class="cta-group">
-        <a href="https://github.com/yodiidev/YoMessages-2" class="btn-primary">
-          ⬇ Download Latest APK
-        </a>
-        <span class="cta-note">Opens the YoMessages-2 GitHub page to grab the latest release</span>
-      </div>
+Crash on Android 9 when opening a conversation with an animated GIF
 
-      <div class="secondary-links">
-        <a href="https://github.com/yodiidev/YoMessages-2/releases">All Releases</a>
-        <a href="https://github.com/yodiidev/YoMessages-2">GitHub Repository</a>
-        <a href="https://jtechforums.org/t/yomessage-material-3-ui-messaging-app-supports-voice-notes-full-d-pad-compatibility/10770/1">JTech Forums Page</a>
-      </div>
-    </header>
+Crash on Android 9 from the keyboard picture-paste feature (now limited to Android 12 and newer)
 
-    <h2 class="section-title">Why YoMessages?</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>🎙️ Voice Notes With Direct Download</h3>
-        <p>Even on phones where carrier voice notes normally fail to download, YoMessages pulls them in reliably via direct MMS download—complete with an in-bubble waveform player, seek scrubbing, and adjustable playback speed.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🎨 Google Messages Material 3 UI</h3>
-        <p>Clean Material 3 interface featuring Light, Dark, and pure AMOLED themes, animated emojis, real Google &amp; Apple message reactions, and customizable chat bubbles.</p>
-      </div>
-      <div class="feature-card">
-        <h3>⌨️ Full D-Pad Compatibility</h3>
-        <p>Built for both physical keypad and touchscreen devices—open threads straight into the write bar, navigate cleanly with clear focus outlines, and jump directly to Send on conversation launch (while using D-pad).</p>
-      </div>
-    </div>
+Notes 
 
-    <div class="more-features-box">
-      <h3>More Built-In Features</h3>
-      <ul class="more-features-list">
-        <li><strong>Top Filter Chips:</strong> Filter your inbox by All, Unread, Groups, Contacts, or Unknown right from the main screen.</li>
-        <li><strong>Pin &amp; Drafts:</strong> Pin conversations to the top, and keep unsent text and pictures for each conversation.</li>
-        <li><strong>Smart Suggestions:</strong> Quick replies that fit the message, such as Yes / No / Maybe for questions, plus suggests based on your own answers to messages learned over time.</li>
-        <li><strong>Real Reactions &amp; Read Receipts:</strong> Send and receive real Google/Apple reactions alongside delivery status and optional read receipts.</li>
-        <li><strong>In-App GIF Maker &amp; Pic Editor:</strong> Make GIFs inside the app, edit photos before sending, and view or delete media in full screen.</li>
-        <li><strong>Scheduling &amp; Backups:</strong> Schedule messages, use the hidden archive and swipe actions, and back up or import your messages locally.</li>
-        <li><strong>Built-In App Updater:</strong> Check for and download new YoMessages releases from inside the app, and read each version's change log.</li>
-      </ul>
-    </div>
+Keyboard picture paste works on Android 12 and newer. Text paste works on all versions.
 
-    <h2 class="section-title">Changelog &amp; Updates</h2>
+💬 Would love to hear what you think! Please give feedback in the app under About / Feedback.
 
-    <!-- Build 255 -->
+Build 254 (v0.2) Update 
 
-    <div class="release-card is-latest">
-      <div class="release-header">
-        <span class="release-title">Build 255 (v0.3)</span>
-        <span class="latest-tag">Latest Update</span>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Crash on Android 9 when opening a conversation with an animated GIF</li>
-          <li>Crash on Android 9 from the keyboard picture-paste feature (now limited to Android 12 and newer)</li>
-        </ul>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Notes</span>
-        <ul>
-          <li>Keyboard picture paste works on Android 12 and newer. Text paste works on all versions.</li>
-        </ul>
-      </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
-    </div>
+Added 
 
-    <!-- Build 254 -->
+Drafts, including unsent pictures
 
-    <div class="release-card">
-      <div class="release-header">
-        <span class="release-title">Build 254 (v0.2)</span>
-        <span class="prev-tag">Update</span>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Added</span>
-        <ul>
-          <li>Drafts, including unsent pictures</li>
-          <li>Updated suggestions logic</li>
-          <li>Notifications new look with picture previews</li>
-          <li>Tap a phone number in a message to call, text, or copy it</li>
-          <li>Forwarding opens contact page</li>
-          <li>Various D-pad fixes</li>
-          <li>Pin conversation to top</li>
-          <li>Paste picture from Gboard</li>
-          <li>Search in conversations</li>
-          <li>Full-screen picture viewer with option to delete pics</li>
-          <li>Instant update read status</li>
-        </ul>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Select multiple screen jump</li>
-          <li>Confirm reactions page</li>
-          <li>Start message scroll</li>
-        </ul>
-      </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
-    </div>
+Updated suggestions logic
 
-    <!-- Build 253 -->
+Notifications new look with picture previews
 
-    <div class="release-card">
-      <div class="release-header">
-        <span class="release-title">Build 253 (v0.1)</span>
-        <span class="prev-tag">Update</span>
-      </div>
-      <div class="log-group">
-        <span class="log-label">What's New</span>
-        <ul>
-          <li>Added filter chips to main screen</li>
-          <li>In-app gallery picker</li>
-        </ul>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Start conversation tap bug</li>
-          <li>Various D-pad issues (open conversation goes to write message bar, down press goes to send icon)</li>
-          <li>More UI enhancements and bug fixes</li>
-        </ul>
-      </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
-    </div>
+Tap a phone number in a message to call, text, or copy it
 
-    <!-- Build 252 -->
+Forwarding opens contact page
 
-    <div class="release-card">
-      <div class="release-header">
-        <span class="release-title">Build 252 (v0.0)</span>
-        <span class="prev-tag">Update</span>
-      </div>
-      <div class="log-group">
-        <span class="log-label">What's New</span>
-        <ul>
-          <li>Make GIFs in-app + view / receive GIFs</li>
-          <li>Schedule messages in-app</li>
-          <li>New message bubble counter</li>
-          <li>vCard share / viewer</li>
-          <li>Resend message on fail icon added</li>
-          <li>View SMS/MMS details</li>
-          <li>Remapped attach page</li>
-        </ul>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Sped up conversation load time</li>
-          <li>Sending icon instant refresh</li>
-          <li>Avatar flash while loading</li>
-          <li>Reply from notification bar</li>
-          <li>Fixed various notification-related issues</li>
-          <li>Send / select multiple MMS in one batch</li>
-          <li>More UI enhancements and bug fixes</li>
-        </ul>
-      </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
-    </div>
+Various D-pad fixes
 
-    <!-- Build 251 -->
+Pin conversation to top
 
-    <div class="release-card">
-      <div class="release-header">
-        <span class="release-title">Build 251 (v0.9)</span>
-        <span class="prev-tag">Update</span>
-      </div>
-      <div class="log-group">
-        <span class="log-label">Added</span>
-        <ul>
-          <li>Voice note assignable speed and drag in waveform to seek</li>
-          <li>Added Google/Apple reactions (adapted from @wonkysim)</li>
-          <li>Select all option added</li>
-        </ul>
-      </div>
-      <div class="log-group">
-        <span class="log-label">UI &amp; Bug Fixes</span>
-        <ul>
-          <li>Settings bubbles redrawn</li>
-          <li>D-pad outline colors fixed</li>
-          <li>Emojis have movements</li>
-          <li>Maximized MMS downloading/sending limit</li>
-          <li>Various bug fixes</li>
-        </ul>
-      </div>
-    </div>
+Paste picture from Gboard
 
-    <footer>
-      Developed by <strong>YŌDII</strong> · <a href="https://github.com/yodiidev/YoMessages-2">GitHub</a> · <a href="https://jtechforums.org/t/yomessage-material-3-ui-messaging-app-supports-voice-notes-full-d-pad-compatibility/10770/1">JTech Forums</a>
-    </footer>
-  </div>
-</body>
-        </html>
-        
+Search in conversations
+
+Full-screen picture viewer with option to delete pics
+
+Instant update read status
+
+Fixed 
+
+Select multiple screen jump
+
+Confirm reactions page
+
+Start message scroll
+
+💬 Would love to hear what you think! Please give feedback in the app under About / Feedback.
+
+Build 253 (v0.1) Update 
+
+What's New 
+
+Added filter chips to main screen
+
+In-app gallery picker
+
+Fixed 
+
+Start conversation tap bug
+
+Various D-pad issues (open conversation goes to write message bar, down press goes to send icon)
+
+More UI enhancements and bug fixes
+
+💬 Would love to hear what you think! Please give feedback in the app under About / Feedback.
+
+Build 252 (v0.0) Update 
+
+What's New 
+
+Make GIFs in-app + view / receive GIFs
+
+Schedule messages in-app
+
+New message bubble counter
+
+vCard share / viewer
+
+Resend message on fail icon added
+
+View SMS/MMS details
+
+Remapped attach page
+
+Fixed 
+
+Sped up conversation load time
+
+Sending icon instant refresh
+
+Avatar flash while loading
+
+Reply from notification bar
+
+Fixed various notification-related issues
+
+Send / select multiple MMS in one batch
+
+More UI enhancements and bug fixes
+
+💬 Would love to hear what you think! Please give feedback in the app under About / Feedback.
+
+Build 251 (v0.9) Update 
+
+Added 
+
+Voice note assignable speed and drag in waveform to seek
+
+Added Google/Apple reactions (adapted from @wonkysim)
+
+Select all option added
+
+UI & Bug Fixes 
+
+Settings bubbles redrawn
+
+D-pad outline colors fixed
+
+Emojis have movements
+
+Maximized MMS downloading/sending limit
+
+Various bug fixes
+
+Developed by YŌDII · GitHub · JTech Forums 
+
+// 1. Theme Switcher (Auto / Light / Dark / AMOLED) function setTheme(theme, btn) { document.documentElement.setAttribute('data-theme', theme); document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); } // 2. Interactive Waveform Player Demo const barHeights = [8, 14, 20, 12, 22, 16, 10, 18, 24, 15, 11, 19, 22, 13, 9, 17, 21, 14, 10, 16, 12, 8]; const waveformEl = document.getElementById('waveform'); barHeights.forEach((h, i) => { const bar = document.createElement('div'); bar.className = 'wave-bar' + (i < 6 ? ' played' : ''); bar.style.height = h + 'px'; waveformEl.appendChild(bar); }); let playing = false; let progress = 6; let speedIndex = 0; const speeds = ['1x', '1.5x', '2x']; const speedMs = [350, 230, 175]; let timer = null; function togglePlay() { const btn = document.getElementById('playBtn'); playing = !playing; btn.textContent = playing ? '⏸' : '▶'; if (playing) { if (progress >= barHeights.length) progress = 0; startTimer(); } else { clearInterval(timer); } } function startTimer() { clearInterval(timer); timer = setInterval(() => { progress++; const bars = document.querySelectorAll('.wave-bar'); bars.forEach((b, idx) => { b.classList.toggle('played', idx < progress); }); const sec = Math.min(14, Math.round((progress / barHeights.length) * 14)); document.getElementById('voiceTime').textContent = '0:' + (sec < 10 ? '0' + sec : sec); if (progress >= barHeights.length) { clearInterval(timer); playing = false; document.getElementById('playBtn').textContent = '▶'; } }, speedMs[speedIndex]); } function cycleSpeed() { speedIndex = (speedIndex + 1) % speeds.length; document.getElementById('speedBtn').textContent = speeds[speedIndex]; if (playing) startTimer(); } function toggleReact(chip) { const wasSelected = chip.classList.contains('selected'); document.querySelectorAll('.react-chip').forEach(c => { c.classList.remove('selected'); const span = c.querySelector('.r-count'); if (c === document.querySelector('.react-chip')) { span.textContent = '1'; } else { span.textContent = ''; } }); if (!wasSelected) { chip.classList.add('selected'); const span = chip.querySelector('.r-count'); span.textContent = span.textContent === '1' ? '2' : '1'; } } // 3. Live GitHub Release Download Counter & Direct APK Link fetch('https://api.github.com/repos/yodiidev/YoMessages-2/releases') .then(res => res.json()) .then(releases => { if (!Array.isArray(releases)) return; let totalDownloads = 0; releases.forEach(rel => { if (Array.isArray(rel.assets)) { rel.assets.forEach(asset => { totalDownloads += asset.download_count || 0; }); } }); document.getElementById('downloadCount').textContent = totalDownloads.toLocaleString(); // Point primary button straight to the newest APK asset if available if (releases.length > 0 && Array.isArray(releases[0].assets)) { const apkAsset = releases[0].assets.find(a => a.name.endsWith('.apk')); if (apkAsset && apkAsset.browser_download_url) { const dlBtn = document.getElementById('directDownloadBtn'); dlBtn.href = apkAsset.browser_download_url; document.getElementById('ctaNoteText').textContent = 'Direct download: ' + apkAsset.name + ' (' + (apkAsset.size / (1024 * 1024)).toFixed(1) + ' MB)'; } } }) .catch(() => { document.getElementById('downloadCounter').style.display = 'none'; }); 
