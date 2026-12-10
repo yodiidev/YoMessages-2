@@ -1,31 +1,44 @@
+cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YoMessages — Material 3 SMS & Voice Notes for Android</title>
+  <title>YoMessages — Modern SMS/MMS &amp; Voice Notes for Android</title>
   <style>
     :root {
-      --bg: #f8f9fa;
+      --bg: #f8fafd;
       --surface: #ffffff;
-      --surface-variant: #e8f0fe;
-      --primary: #1a73e8;
-      --primary-hover: #1557b0;
+      --surface-variant: #edf2fa;
+      --primary: #0b57d0;
+      --primary-hover: #0842a0;
+      --primary-container: #d3e3fd;
+      --on-primary-container: #041e49;
       --text: #1f1f1f;
-      --text-dim: #5f6368;
-      --border: #dadce0;
+      --text-muted: #444746;
+      --border: #dde3ea;
+      --badge-green-bg: #e6f4ea;
+      --badge-green-text: #137333;
+      --badge-blue-bg: #e8f0fe;
+      --badge-blue-text: #1967d2;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121316;
-        --surface: #1e2025;
-        --surface-variant: #252d3d;
-        --primary: #8ab4f8;
-        --primary-hover: #aecbfa;
+        --bg: #111318;
+        --surface: #1a1c22;
+        --surface-variant: #252830;
+        --primary: #a8c7fa;
+        --primary-hover: #c2d7fb;
+        --primary-container: #0842a0;
+        --on-primary-container: #d3e3fd;
         --text: #e3e3e3;
-        --text-dim: #9aa0a6;
-        --border: #3c4043;
+        --text-muted: #c4c7c5;
+        --border: #333740;
+        --badge-green-bg: #133b22;
+        --badge-green-text: #81c995;
+        --badge-blue-bg: #17335c;
+        --badge-blue-text: #8ab4f8;
       }
     }
 
@@ -33,10 +46,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -44,23 +57,23 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
-    .hero {
+    header {
       background: var(--surface);
-      border-radius: 28px;
-      padding: 32px 24px;
-      text-align: center;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .badge {
+    .version-pill {
       display: inline-block;
-      background: var(--surface-variant);
-      color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
       font-size: 0.85rem;
       font-weight: 600;
       padding: 6px 14px;
@@ -69,92 +82,197 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: 700;
+      letter-spacing: -0.5px;
       margin-bottom: 10px;
     }
 
     .subtitle {
-      color: var(--text-dim);
+      color: var(--text-muted);
       font-size: 1.05rem;
-      max-width: 500px;
+      max-width: 560px;
       margin: 0 auto 24px;
     }
 
-    .btn-group {
+    .cta-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
     .btn-primary {
-      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--primary);
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      padding: 14px 26px;
+      font-size: 1.05rem;
+      padding: 14px 28px;
       border-radius: 999px;
-      font-size: 1rem;
-      transition: background 0.2s;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
     @media (prefers-color-scheme: dark) {
       .btn-primary {
-        color: #121316;
+        color: #062e6f;
       }
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background-color: var(--primary-hover);
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 14px 22px;
-      border-radius: 999px;
-      font-size: 1rem;
+    .btn-primary:active {
+      transform: scale(0.98);
     }
 
-    .release-meta {
-      margin-top: 14px;
+    .cta-note {
       font-size: 0.85rem;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
-    .grid {
+    .secondary-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .secondary-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .secondary-links a:hover {
+      text-decoration: underline;
+    }
+
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
 
-    .card {
+    .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 20px;
     }
 
-    .card h3 {
+    .feature-card h3 {
       font-size: 1.05rem;
       margin-bottom: 6px;
     }
 
-    .card p {
+    .feature-card p {
       font-size: 0.92rem;
-      color: var(--text-dim);
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .release-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .release-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .latest-tag {
+      background: var(--badge-green-bg);
+      color: var(--badge-green-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .prev-tag {
+      background: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .log-group {
+      margin-bottom: 16px;
+    }
+
+    .log-group:last-of-type {
+      margin-bottom: 12px;
+    }
+
+    .log-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .release-footer {
+      background: var(--surface-variant);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 14px;
     }
 
     footer {
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-top: 28px;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
     footer a {
@@ -165,70 +283,99 @@
 </head>
 <body>
   <div class="container">
-    <section class="hero">
-      <div class="badge" id="versionBadge">Open-Source Android SMS/MMS</div>
+    <header>
+      <div class="version-pill">Latest Build: v0.1 (Build 253)</div>
       <h1>YoMessages</h1>
       <p class="subtitle">
-        Lightweight Material 3 messaging client built for reliable carrier voice notes, MMS playback, and full D-Pad navigation.
+        A fast, lightweight SMS &amp; MMS client with a clean Material 3 design, reliable carrier voice note playback, and full D-pad support.
       </p>
-      <div class="btn-group">
-        <a id="downloadBtn" class="btn-primary" href="https://github.com" target="_blank" rel="noopener">
-          Download Latest APK
+
+      <div class="cta-group">
+        <a href="https://github.com" class="btn-primary">
+          ⬇ Download Latest APK
         </a>
-        <a id="repoBtn" class="btn-secondary" href="https://github.com" target="_blank" rel="noopener">
-          View on GitHub
-        </a>
+        <span class="cta-note">Takes you straight to the latest GitHub Releases page</span>
       </div>
-      <div class="release-meta" id="releaseMeta">Checking for latest release...</div>
-    </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Reliable Carrier Voice Notes</h3>
-        <p>Direct MMS/MIME audio downloading and in-bubble waveform playback built to work where stock apps fail.</p>
+      <div class="secondary-links">
+        <a href="https://github.com">All Releases</a>
+        <a href="https://github.com">GitHub Repository</a>
+        <a href="https://jtechforums.com">JTech Forums</a>
       </div>
-      <div class="card">
-        <h3>Full D-Pad & Keypad Support</h3>
-        <p>Designed and tested on compact keypad phones like the Qin F21 Pro alongside standard touchscreens.</p>
-      </div>
-      <div class="card">
-        <h3>Clean Material 3 Design</h3>
-        <p>Rounded chat bubbles, swipe-to-archive threads, automatic dark mode, and zero RCS account bloat.</p>
-      </div>
-      <div class="card">
-        <h3>Local Backup & Export</h3>
-        <p>Import, export, and back up your SMS and voice messages directly on your device without cloud lock-in.</p>
-      </div>
-    </section>
+    </header>
 
-    <footer>
-      Built by <strong>YŌDII</strong> • Discuss on <a href="https://jtechforums.org" target="_blank" rel="noopener">JTech Forums</a>
-    </footer>
-  </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>🎙️ Reliable Voice Notes</h3>
+        <p>Built-in MMS audio handling and in-bubble waveform player designed to work smoothly even on devices where standard apps struggle.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⌨️ D-Pad Optimized</h3>
+        <p>Smooth physical keypad navigation—jump straight to the message bar on open and press down to focus the send button.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🎨 Material 3 &amp; Fast</h3>
+        <p>Clean rounded chat bubbles, light &amp; dark theme support, in-app GIF creation, scheduled messages, and local backups.</p>
+      </div>
+    </div>
 
-  <script>
-    const GITHUB_USER = "yodiidev";
-    const GITHUB_REPO = "YoMessages2";
+    <h2 class="section-title">Changelog &amp; Updates</h2>
 
-    fetch(`https://github.com{GITHUB_USER}/${GITHUB_REPO}/releases/latest`)
-      .then((res) => res.ok ? res.json() : Promise.reject())
-      .then((data) => {
-        const apk = data.assets && data.assets.find((a) => a.name.endsWith(".apk"));
-        if (apk) {
-          document.getElementById("downloadBtn").href = apk.browser_download_url;
-          document.getElementById("downloadBtn").textContent = `Download ${apk.name}`;
-          document.getElementById("releaseMeta").textContent =
-            `Version ${data.tag_name} • ${apk.download_count.toLocaleString()} downloads`;
-        } else {
-          document.getElementById("downloadBtn").href = data.html_url;
-          document.getElementById("releaseMeta").textContent = `Latest release: ${data.tag_name}`;
-        }
-        document.getElementById("versionBadge").textContent = `Latest: ${data.tag_name}`;
-      })
-      .catch(() => {
-        document.getElementById("releaseMeta").textContent = "Hosted on GitHub Releases";
-      });
-  </script>
-</body>
-  </html>
+    <div class="release-card">
+      <div class="release-header">
+        <span class="release-title">Build 253 (v0.1)</span>
+        <span class="latest-tag">Latest Update</span>
+      </div>
+
+      <div class="log-group">
+        <span class="log-label">What's New</span>
+        <ul>
+          <li>Added filter chips to the main conversation screen</li>
+          <li>Added an in-app gallery picker</li>
+        </ul>
+      </div>
+
+      <div class="log-group">
+        <span class="log-label">Fixed</span>
+        <ul>
+          <li>Fixed the start conversation tap bug</li>
+          <li>Fixed various D-pad navigation issues (opening a conversation now focuses straight onto the write message bar, and pressing down jumps directly to the send icon)</li>
+          <li>Additional UI enhancements and general bug fixes</li>
+        </ul>
+      </div>
+
+      <div class="release-footer">
+        💬 Would love to hear what you think! Please share your thoughts in the app under <strong>About / Feedback</strong>.
+      </div>
+    </div>
+
+    <div class="release-card">
+      <div class="release-header">
+        <span class="release-title">Build 252</span>
+        <span class="prev-tag">Previous Update</span>
+      </div>
+
+      <div class="log-group">
+        <span class="log-label">What's New</span>
+        <ul>
+          <li>Make GIFs right inside the app + view &amp; receive GIFs</li>
+          <li>Schedule messages in-app</li>
+          <li>New unread message bubble counter</li>
+          <li>vCard contact share &amp; viewer</li>
+          <li>Added resend message icon when a send fails</li>
+          <li>View detailed SMS/MMS message info</li>
+          <li>Remapped attachment page for easier access</li>
+        </ul>
+      </div>
+
+      <div class="log-group">
+        <span class="log-label">Fixed</span>
+        <ul>
+          <li>Sped up conversation load times</li>
+          <li>Instant refresh for the sending status icon</li>
+          <li>Fixed avatar flashing while loading threads</li>
+          <li>Added direct reply from the notification bar</li>
+          <li>Fixed various notification-related issues</li>
+          <li>Select and send multiple MMS attachments in one batch</li>
+          <li>Additional UI enhancements and general bug fixes</li>
   
