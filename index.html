@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YoMessages — Material 3 SMS/MMS, Direct Voice Notes &amp; Full D-Pad</title>
+  <title>YoMessages â€” Material 3 SMS/MMS, Direct Voice Notes &amp; Full D-Pad</title>
   <style>
     :root {
       --bg: #f8fafd;
@@ -54,6 +53,12 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
     .container {
@@ -220,6 +225,10 @@
       margin-bottom: 18px;
     }
 
+    .release-card.is-latest {
+      border-color: var(--primary);
+    }
+
     .release-header {
       display: flex;
       align-items: center;
@@ -305,20 +314,34 @@
       color: var(--primary);
       text-decoration: none;
     }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      header {
+        padding: 28px 18px;
+      }
+
+      .release-card {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="version-pill">Latest Release: Build 254</div>
+      <div class="version-pill">Latest Release: Build 255 (v0.3)</div>
       <h1>YoMessages</h1>
       <p class="subtitle">
-        A fast, lightweight Android SMS &amp; MMS client styled after Google Messages (Material 3 UI) with full D-pad compatibility and direct voice note downloading—even on phones where voice notes normally fail to download.
+        A fast, lightweight Android SMS &amp; MMS client styled after Google Messages (Material 3 UI) with full D-pad compatibility and direct voice note downloadingâ€”even on phones where voice notes normally fail to download.
       </p>
 
       <div class="cta-group">
         <a href="https://github.com/yodiidev/YoMessages-2" class="btn-primary">
-          ⬇ Download Latest APK
+          â¬‡ Download Latest APK
         </a>
         <span class="cta-note">Opens the YoMessages-2 GitHub page to grab the latest release</span>
       </div>
@@ -333,47 +356,71 @@
     <h2 class="section-title">Why YoMessages?</h2>
     <div class="features-grid">
       <div class="feature-card">
-        <h3>🎙️ Voice Notes With Direct Download</h3>
-        <p>Even on phones where carrier voice notes normally fail to download, YoMessages pulls them in reliably via direct MMS download—complete with an in-bubble waveform player, seek scrubbing, and adjustable playback speed.</p>
+        <h3>ðŸŽ™ï¸ Voice Notes With Direct Download</h3>
+        <p>Even on phones where carrier voice notes normally fail to download, YoMessages pulls them in reliably via direct MMS downloadâ€”complete with an in-bubble waveform player, seek scrubbing, and adjustable playback speed.</p>
       </div>
       <div class="feature-card">
-        <h3>🎨 Google Messages Material 3 UI</h3>
+        <h3>ðŸŽ¨ Google Messages Material 3 UI</h3>
         <p>Clean Material 3 interface featuring Light, Dark, and pure AMOLED themes, animated emojis, real Google &amp; Apple message reactions, and customizable chat bubbles.</p>
       </div>
       <div class="feature-card">
-        <h3>⌨️ Full D-Pad Compatibility</h3>
-        <p>Built for both physical keypad and touchscreen devices—open threads straight into the write bar, navigate cleanly with clear focus outlines, and jump directly to Send.</p>
+        <h3>âŒ¨ï¸ Full D-Pad Compatibility</h3>
+        <p>Built for both physical keypad and touchscreen devicesâ€”open threads straight into the write bar, navigate cleanly with clear focus outlines, and jump directly to Send.</p>
       </div>
     </div>
 
     <div class="more-features-box">
       <h3>More Built-In Features</h3>
       <ul class="more-features-list">
-        <li><strong>Top Filter Chips:</strong> Quickly filter your inbox by unread, known, or unknown senders right from the main screen.</li>
-        <li><strong>In-App Suggestions &amp; Drafts:</strong> Smart reply/contact suggestions and automatic message drafts so you never lose a reply.</li>
+        <li><strong>Top Filter Chips:</strong> Filter your inbox by All, Unread, Groups, Contacts, or Unknown right from the main screen.</li>
+        <li><strong>Pin &amp; Drafts:</strong> Pin conversations to the top, and keep unsent text and pictures for each conversation.</li>
+        <li><strong>Smart Suggestions:</strong> Quick replies that fit the message, such as Yes / No / Maybe for questions, plus your own answers learned over time.</li>
         <li><strong>Real Reactions &amp; Read Receipts:</strong> Send and receive real Google/Apple reactions alongside delivery status and optional read receipts.</li>
-        <li><strong>In-App GIF Maker &amp; Pic Editor:</strong> Create GIFs inside the app, edit photos before sending, and view or delete media in full screen.</li>
-        <li><strong>Smart Organization &amp; Backups:</strong> Pin conversations, hidden archive, swipe actions, scheduled messages, and local backup/import.</li>
-        <li><strong>Built-In App Updater:</strong> Check for and download new YoMessages releases straight from inside the app.</li>
+        <li><strong>In-App GIF Maker &amp; Pic Editor:</strong> Make GIFs inside the app, edit photos before sending, and view or delete media in full screen.</li>
+        <li><strong>Scheduling &amp; Backups:</strong> Schedule messages, use the hidden archive and swipe actions, and back up or import your messages locally.</li>
+        <li><strong>Built-In App Updater:</strong> Check for and download new YoMessages releases from inside the app, and read each version's change log.</li>
       </ul>
     </div>
 
     <h2 class="section-title">Changelog &amp; Updates</h2>
 
+    <!-- Build 255 -->
+
+    <div class="release-card is-latest">
+      <div class="release-header">
+        <span class="release-title">Build 255 (v0.3)</span>
+        <span class="latest-tag">Latest Update</span>
+      </div>
+      <div class="log-group">
+        <span class="log-label">Fixed</span>
+        <ul>
+          <li>Crash on Android 9 when opening a conversation with an animated GIF</li>
+          <li>Crash on Android 9 from the keyboard picture-paste feature (now limited to Android 12 and newer)</li>
+        </ul>
+      </div>
+      <div class="log-group">
+        <span class="log-label">Notes</span>
+        <ul>
+          <li>Keyboard picture paste works on Android 12 and newer. Text paste works on all versions.</li>
+        </ul>
+      </div>
+      <div class="release-footer">ðŸ’¬ Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
+    </div>
+
     <!-- Build 254 -->
 
     <div class="release-card">
       <div class="release-header">
-        <span class="release-title">Build 254</span>
-        <span class="latest-tag">Latest Update</span>
+        <span class="release-title">Build 254 (v0.2)</span>
+        <span class="prev-tag">Update</span>
       </div>
       <div class="log-group">
         <span class="log-label">Added</span>
         <ul>
-          <li>Drafts</li>
+          <li>Drafts, including unsent pictures</li>
           <li>Updated suggestions logic</li>
           <li>Notifications new look with picture previews</li>
-          <li>Click on phone number pill</li>
+          <li>Tap a phone number in a message to call, text, or copy it</li>
           <li>Forwarding opens contact page</li>
           <li>Various D-pad fixes</li>
           <li>Pin conversation to top</li>
@@ -391,8 +438,10 @@
           <li>Start message scroll</li>
         </ul>
       </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
+      <div class="release-footer">ðŸ’¬ Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
     </div>
+
+    <!-- Build 253 -->
 
     <div class="release-card">
       <div class="release-header">
@@ -414,12 +463,14 @@
           <li>More UI enhancements and bug fixes</li>
         </ul>
       </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
+      <div class="release-footer">ðŸ’¬ Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
     </div>
+
+    <!-- Build 252 -->
 
     <div class="release-card">
       <div class="release-header">
-        <span class="release-title">Build 252</span>
+        <span class="release-title">Build 252 (v0.0)</span>
         <span class="prev-tag">Update</span>
       </div>
       <div class="log-group">
@@ -446,8 +497,10 @@
           <li>More UI enhancements and bug fixes</li>
         </ul>
       </div>
-      <div class="release-footer">💬 Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
+      <div class="release-footer">ðŸ’¬ Would love to hear what you think! Please give feedback in the app under <strong>About / Feedback</strong>.</div>
     </div>
+
+    <!-- Build 251 -->
 
     <div class="release-card">
       <div class="release-header">
@@ -475,8 +528,8 @@
     </div>
 
     <footer>
-      Developed by <strong>YŌDII</strong> · <a href="https://github.com/yodiidev/YoMessages-2">GitHub</a> · <a href="https://jtechforums.org/t/yomessage-material-3-ui-messaging-app-supports-voice-notes-full-d-pad-compatibility/10770/1">JTech Forums</a>
+      Developed by <strong>YÅŒDII</strong> Â· <a href="https://github.com/yodiidev/YoMessages-2">GitHub</a> Â· <a href="https://jtechforums.org/t/yomessage-material-3-ui-messaging-app-supports-voice-notes-full-d-pad-compatibility/10770/1">JTech Forums</a>
     </footer>
   </div>
 </body>
-  </html>
+      </html>
