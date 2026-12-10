@@ -1,10 +1,9 @@
-cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YoMessages — Modern SMS/MMS &amp; Voice Notes for Android</title>
+  <title>YoMessages — Material 3 SMS/MMS, Voice Notes &amp; D-Pad Support</title>
   <style>
     :root {
       --bg: #f8fafd;
@@ -57,7 +56,7 @@ cat << 'EOF' > index.html
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -65,7 +64,7 @@ cat << 'EOF' > index.html
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 36px 28px;
+      padding: 36px 24px;
       text-align: center;
       margin-bottom: 24px;
     }
@@ -91,7 +90,7 @@ cat << 'EOF' > index.html
     .subtitle {
       color: var(--text-muted);
       font-size: 1.05rem;
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto 24px;
     }
 
@@ -137,7 +136,7 @@ cat << 'EOF' > index.html
     }
 
     .secondary-links {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       justify-content: center;
       gap: 18px;
@@ -155,11 +154,18 @@ cat << 'EOF' > index.html
       text-decoration: underline;
     }
 
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      padding-left: 4px;
+    }
+
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     .feature-card {
@@ -170,7 +176,7 @@ cat << 'EOF' > index.html
     }
 
     .feature-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 6px;
     }
 
@@ -179,11 +185,30 @@ cat << 'EOF' > index.html
       color: var(--text-muted);
     }
 
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      padding-left: 4px;
+    .more-features-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .more-features-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .more-features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 20px;
+      padding-left: 18px;
+    }
+
+    .more-features-list li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
     .release-card {
@@ -256,7 +281,7 @@ cat << 'EOF' > index.html
 
     li {
       margin-bottom: 6px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .release-footer {
@@ -284,98 +309,66 @@ cat << 'EOF' > index.html
 <body>
   <div class="container">
     <header>
-      <div class="version-pill">Latest Build: v0.1 (Build 253)</div>
+      <div class="version-pill">Latest Release: Build 254</div>
       <h1>YoMessages</h1>
       <p class="subtitle">
-        A fast, lightweight SMS &amp; MMS client with a clean Material 3 design, reliable carrier voice note playback, and full D-pad support.
+        A lightweight Android SMS &amp; MMS app styled after Google Messages (Material 3 UI) with reliable voice note support—even on phones where voice notes normally fail—plus full D-pad compatibility.
       </p>
 
       <div class="cta-group">
         <a href="https://github.com" class="btn-primary">
           ⬇ Download Latest APK
         </a>
-        <span class="cta-note">Takes you straight to the latest GitHub Releases page</span>
+        <span class="cta-note">Brings you straight to the YoMessages2 GitHub Releases section</span>
       </div>
 
       <div class="secondary-links">
         <a href="https://github.com">All Releases</a>
         <a href="https://github.com">GitHub Repository</a>
-        <a href="https://jtechforums.com">JTech Forums</a>
+        <a href="https://jtechforums.org/t/yomessage-material-3-ui-messaging-app-supports-voice-notes-full-d-pad-compatibility/10770">JTech Forums Thread</a>
       </div>
     </header>
 
+    <h2 class="section-title">Why YoMessages?</h2>
     <div class="features-grid">
       <div class="feature-card">
-        <h3>🎙️ Reliable Voice Notes</h3>
-        <p>Built-in MMS audio handling and in-bubble waveform player designed to work smoothly even on devices where standard apps struggle.</p>
+        <h3>🎙️ Voice Notes That Actually Work</h3>
+        <p>Built-in direct MMS downloading and in-bubble waveform playback (with adjustable speed &amp; seek) so carrier voice notes work even on Qin, Tiq, and other phones where standard apps fail.</p>
       </div>
       <div class="feature-card">
-        <h3>⌨️ D-Pad Optimized</h3>
-        <p>Smooth physical keypad navigation—jump straight to the message bar on open and press down to focus the send button.</p>
+        <h3>🎨 Google Messages Material 3 UI</h3>
+        <p>Clean Material 3 design with Light, Dark, and pure AMOLED themes, animated emojis, Google/Apple reactions, and customizable chat bubbles.</p>
       </div>
       <div class="feature-card">
-        <h3>🎨 Material 3 &amp; Fast</h3>
-        <p>Clean rounded chat bubbles, light &amp; dark theme support, in-app GIF creation, scheduled messages, and local backups.</p>
+        <h3>⌨️ Full D-Pad Compatibility</h3>
+        <p>Built for keypad and touchscreen phones alike—open threads right into the text box, navigate cleanly with clear focus outlines, and jump straight to Send.</p>
       </div>
+    </div>
+
+    <div class="more-features-box">
+      <h3>More Built-In Features</h3>
+      <ul class="more-features-list">
+        <li><strong>In-App Media Tools:</strong> Built-in video player, full-screen picture viewer/editor, and in-app GIF maker.</li>
+        <li><strong>Smart Organization:</strong> Pin conversations, hidden archive, swipe actions, mute, snooze, and unread/known/unknown filters.</li>
+        <li><strong>Backup &amp; Restore:</strong> Export and import all your conversations directly inside the app.</li>
+        <li><strong>Rich Messaging:</strong> Group MMS (broadcast or individual texts), scheduled messages, drafts, and vCard sharing.</li>
+        <li><strong>Status &amp; Notifications:</strong> Delivery status, optional read receipts, and direct reply or mark-as-read from notifications.</li>
+        <li><strong>Built-In App Updater:</strong> Check for and install new YoMessages updates right from inside the app.</li>
+      </ul>
     </div>
 
     <h2 class="section-title">Changelog &amp; Updates</h2>
 
+    <!-- Build 254 -->
     <div class="release-card">
       <div class="release-header">
-        <span class="release-title">Build 253 (v0.1)</span>
+        <span class="release-title">Build 254</span>
         <span class="latest-tag">Latest Update</span>
       </div>
 
       <div class="log-group">
-        <span class="log-label">What's New</span>
+        <span class="log-label">Added</span>
         <ul>
-          <li>Added filter chips to the main conversation screen</li>
-          <li>Added an in-app gallery picker</li>
-        </ul>
-      </div>
-
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Fixed the start conversation tap bug</li>
-          <li>Fixed various D-pad navigation issues (opening a conversation now focuses straight onto the write message bar, and pressing down jumps directly to the send icon)</li>
-          <li>Additional UI enhancements and general bug fixes</li>
-        </ul>
-      </div>
-
-      <div class="release-footer">
-        💬 Would love to hear what you think! Please share your thoughts in the app under <strong>About / Feedback</strong>.
-      </div>
-    </div>
-
-    <div class="release-card">
-      <div class="release-header">
-        <span class="release-title">Build 252</span>
-        <span class="prev-tag">Previous Update</span>
-      </div>
-
-      <div class="log-group">
-        <span class="log-label">What's New</span>
-        <ul>
-          <li>Make GIFs right inside the app + view &amp; receive GIFs</li>
-          <li>Schedule messages in-app</li>
-          <li>New unread message bubble counter</li>
-          <li>vCard contact share &amp; viewer</li>
-          <li>Added resend message icon when a send fails</li>
-          <li>View detailed SMS/MMS message info</li>
-          <li>Remapped attachment page for easier access</li>
-        </ul>
-      </div>
-
-      <div class="log-group">
-        <span class="log-label">Fixed</span>
-        <ul>
-          <li>Sped up conversation load times</li>
-          <li>Instant refresh for the sending status icon</li>
-          <li>Fixed avatar flashing while loading threads</li>
-          <li>Added direct reply from the notification bar</li>
-          <li>Fixed various notification-related issues</li>
-          <li>Select and send multiple MMS attachments in one batch</li>
-          <li>Additional UI enhancements and general bug fixes</li>
+          <li>Message drafts</li>
+          <li>Updated suggestions logic</li>
   
